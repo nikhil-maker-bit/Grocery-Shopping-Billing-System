@@ -1,0 +1,125 @@
+shop_name = "SMART GROCERY STORE"
+shop_address = "Antrolikar nagar, Solapur, Maharashtra"
+shop_gst = "27ABCDE1234F1Z5"
+
+print("========================================")
+print("    GROCERY SHOPPING AND BILLING SYSTEM")
+print("========================================")
+
+customer_name = input("\nEnter Customer Name: ")
+
+items = ["Rice", "Wheat Flour", "Sugar", "Milk",
+         "Cooking Oil", "Bread", "Tea", "Soap"]
+prices = [60, 45, 48, 30, 150, 40, 130, 35]
+
+cart = []
+quantities = []
+cart_prices = []
+amounts = []
+
+while True:
+    print("\n========== MAIN MENU ==========")
+    print("1. Show Available Grocery Items")
+    print("2. Add Item to My Cart")
+    print("3. View My Shopping List")
+    print("4. Generate Final Bill")
+    print("5. Exit Without Buying")
+
+    choice = int(input("\nEnter your choice: "))
+
+    if choice == 1:
+        print("\n========== AVAILABLE ITEMS ==========")
+        for i in range(len(items)):
+            print(i + 1, ".", items[i], "- Rs.", prices[i])
+
+    elif choice == 2:
+        print("\n========== GROCERY ITEMS ==========")
+        for i in range(len(items)):
+            print(i + 1, ".", items[i], "- Rs.", prices[i])
+
+        number = int(input("\nEnter item number: "))
+
+        if number >= 1 and number <= len(items):
+            qty = int(input("Enter quantity: "))
+
+            if qty > 0:
+                name = items[number - 1]
+                price = prices[number - 1]
+                amount = qty * price
+
+                cart.append(name)
+                quantities.append(qty)
+                cart_prices.append(price)
+                amounts.append(amount)
+
+                print(name, "added to your cart!")
+            else:
+                print("Invalid quantity!")
+        else:
+            print("Invalid item number!")
+
+    elif choice == 3:
+        if len(cart) == 0:
+            print("\nYour shopping cart is empty!")
+        else:
+            print("\n========== MY SHOPPING LIST ==========")
+            print("Customer Name:", customer_name)
+
+            for i in range(len(cart)):
+                print("\nItem:", cart[i])
+                print("Quantity:", quantities[i])
+                print("Price:", cart_prices[i])
+                print("Amount:", amounts[i])
+
+    elif choice == 4:
+        if len(cart) == 0:
+            print("\nYour cart is empty! Add items first.")
+        else:
+            total = 0
+            for i in range(len(amounts)):
+                total = total + amounts[i]
+
+            gst = total * 5 / 100
+            discount = total * 5 / 100
+            final_bill = total + gst - discount
+
+            print("\n==============================================")
+            print("                 FINAL BILL")
+            print("==============================================")
+            print("Shop Name    :", shop_name)
+            print("Shop Address :", shop_address)
+            print("GST Number   :", shop_gst)
+            print("----------------------------------------------")
+            print("Customer Name:", customer_name)
+            print("----------------------------------------------")
+            print("Item\t\tQty\tPrice\tAmount")
+            print("----------------------------------------------")
+
+            for i in range(len(cart)):
+                print(cart[i], "\t", quantities[i],
+                      "\t", cart_prices[i], "\t", amounts[i])
+
+            print("----------------------------------------------")
+            print("Total Amount      = Rs.", total)
+            print("GST (5%)          = Rs.", gst)
+            print("Discount (5%)     = Rs.", discount)
+            print("----------------------------------------------")
+            print("Final Bill        = Rs.", final_bill)
+            print("==============================================")
+            print("       THANK YOU! VISIT AGAIN!")
+            print("==============================================")
+            break
+
+    elif choice == 5:
+        cart.clear()
+        quantities.clear()
+        cart_prices.clear()
+        amounts.clear()
+
+        print("\nCustomer Name:", customer_name)
+        print("You have exited without buying anything.")
+        print("Thank you for visiting!")
+        break
+
+    else:
+        print("\nInvalid choice! Please select 1 to 5.")
